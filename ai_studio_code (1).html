@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revivetufoto - Animación de fotos con IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #0a0a0a; /* Fondo negro como el logo */
+            color: #ffffff;
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #60a5fa, #d946ef); /* Degradado del logo */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .upload-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .upload-area:hover {
+            border-color: #60a5fa;
+            background: rgba(96, 165, 250, 0.05);
+        }
+        .btn-gradient {
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            transition: transform 0.2s;
+        }
+        .btn-gradient:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="flex items-center justify-between px-8 py-6 max-w-7xl mx-auto">
+        <div class="flex items-center space-x-3">
+            <!-- Aquí irá tu logo -->
+            <img src="logo.png" alt="Revivetufoto Logo" class="h-12 w-auto">
+            <span class="text-2xl font-bold tracking-tighter">Revive<span class="text-blue-500">tufoto</span></span>
+        </div>
+        <div class="hidden md:flex space-x-8 font-medium text-gray-400">
+            <a href="#" class="hover:text-white transition">Inicio</a>
+            <a href="#" class="hover:text-white transition">Galería</a>
+            <a href="#" class="hover:text-white transition">Precios</a>
+        </div>
+        <a href="#" class="btn-gradient px-6 py-2 rounded-full font-bold shadow-lg shadow-blue-500/20">Probar Gratis</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="max-w-5xl mx-auto text-center mt-12 px-6">
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
+            Dale vida a tus <br>
+            <span class="text-gradient">recuerdos estáticos</span>
+        </h1>
+        <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
+            Usamos inteligencia artificial avanzada para animar los rostros de tus fotos antiguas y convertirlas en momentos mágicos.
+        </p>
+
+        <!-- Contenedor de Carga (Similar a Alivemoment) -->
+        <div class="upload-card p-2 rounded-[2rem] max-w-2xl mx-auto shadow-2xl">
+            <div id="drop-area" class="upload-area border-2 border-dashed border-gray-700 rounded-[1.8rem] p-16 transition-all cursor-pointer">
+                <div class="space-y-6">
+                    <!-- Icono que simula el estilo del logo -->
+                    <div class="text-6xl inline-block bg-gradient-to-br from-blue-400 to-purple-500 text-transparent bg-clip-text">
+                        <i class="fas fa-camera-retro"></i>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold">Sube tu foto aquí</p>
+                        <p class="text-gray-500 mt-2">Arrastra una imagen o haz clic para buscar</p>
+                    </div>
+                </div>
+                <input type="file" id="fileElem" class="hidden" accept="image/*">
+            </div>
+        </div>
+        
+        <p class="mt-8 text-sm text-gray-500 flex items-center justify-center gap-4">
+            <span><i class="fas fa-check-circle text-blue-500 mr-1"></i> Resultados en 10s</span>
+            <span><i class="fas fa-check-circle text-blue-500 mr-1"></i> Privacidad garantizada</span>
+        </p>
+    </header>
+
+    <!-- Features -->
+    <section class="max-w-7xl mx-auto px-6 py-24 grid md:grid-cols-3 gap-8">
+        <div class="bg-white/5 p-8 rounded-3xl border border-white/10 text-center">
+            <i class="fas fa-magic text-3xl text-blue-400 mb-4"></i>
+            <h3 class="text-xl font-bold mb-2">IA de Última Generación</h3>
+            <p class="text-gray-400 text-sm">Movimientos naturales de ojos, boca y expresiones faciales reales.</p>
+        </div>
+        <div class="bg-white/5 p-8 rounded-3xl border border-white/10 text-center">
+            <i class="fas fa-history text-3xl text-purple-400 mb-4"></i>
+            <h3 class="text-xl font-bold mb-2">Restauración Facial</h3>
+            <p class="text-gray-400 text-sm">Mejoramos la calidad de la foto original antes de animarla automáticamente.</p>
+        </div>
+        <div class="bg-white/5 p-8 rounded-3xl border border-white/10 text-center">
+            <i class="fas fa-share-alt text-3xl text-pink-400 mb-4"></i>
+            <h3 class="text-xl font-bold mb-2">Listo para compartir</h3>
+            <p class="text-gray-400 text-sm">Descarga el video en formato MP4 perfecto para Instagram o WhatsApp.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/10 text-center">
+        <p class="text-gray-500 text-sm">© 2024 Revivetufoto.com - Hecho con magia artificial</p>
+    </footer>
+
+    <script>
+        const dropArea = document.getElementById('drop-area');
+        const fileElem = document.getElementById('fileElem');
+
+        dropArea.onclick = () => fileElem.click();
+        dropArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropArea.style.borderColor = "#60a5fa";
+        });
+        dropArea.addEventListener('dragleave', () => {
+            dropArea.style.borderColor = "";
+        });
+        dropArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (e.dataTransfer.files.length) {
+                alert('Foto recibida. ¡Comenzando animación!');
+            }
+        });
+    </script>
+</body>
+</html>
